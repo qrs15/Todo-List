@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 20 20% 20%;
+
+    --card: 40 40% 100%;
+    --card-foreground: 20 20% 20%;
+
+    --popover: 40 40% 100%;
+    --popover-foreground: 20 20% 20%;
+
+    --primary: 12 76% 61%;
+    --primary-foreground: 40 33% 98%;
+
+    --secondary: 40 30% 94%;
+    --secondary-foreground: 20 20% 30%;
+
+    --muted: 40 20% 92%;
+    --muted-foreground: 20 10% 50%;
+
+    --accent: 160 40% 45%;
+    --accent-foreground: 40 33% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 33% 98%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 12 76% 61%;
+
+    --radius: 1rem;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --shadow-soft: 0 4px 20px -4px hsl(20 20% 20% / 0.08);
+    --shadow-lifted: 0 8px 30px -6px hsl(20 20% 20% / 0.12);
+  }
+
+  .dark {
+    --background: 20 20% 10%;
+    --foreground: 40 33% 98%;
+
+    --card: 20 18% 14%;
+    --card-foreground: 40 33% 98%;
+
+    --popover: 20 18% 14%;
+    --popover-foreground: 40 33% 98%;
+
+    --primary: 12 76% 61%;
+    --primary-foreground: 40 33% 98%;
+
+    --secondary: 20 15% 20%;
+    --secondary-foreground: 40 30% 90%;
+
+    --muted: 20 15% 18%;
+    --muted-foreground: 30 10% 60%;
+
+    --accent: 160 40% 45%;
+    --accent-foreground: 40 33% 98%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 40 33% 98%;
+
+    --border: 20 15% 22%;
+    --input: 20 15% 22%;
+    --ring: 12 76% 61%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border transition-colors duration-300;
+  }
+
+  html {
+    @apply transition-colors duration-300;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-lifted {
+    box-shadow: var(--shadow-lifted);
+  }
+}
+
+@keyframes check-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-out-right {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+.animate-check-bounce {
+  animation: check-bounce 0.3s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out;
+}
+
+.animate-fade-out-right {
+  animation: fade-out-right 0.3s ease-out forwards;
+}
